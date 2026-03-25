@@ -46,3 +46,9 @@ export type {
 export type { Settings, ThemeSettings } from './settings';
 export type { Stats } from './stats';
 export type { UserSession } from './user-session';
+export type { SocketIOPayload } from './socket-io-payload';
+export type { SocketIORequest } from './socket-io-request';
+export type { SocketIOResponse } from './socket-io-response';
+export type { WebSocketPayload } from './websocket-payload';
+export type { WebSocketRequest } from './websocket-request';
+export type { WebSocketResponse } from './websocket-response';
