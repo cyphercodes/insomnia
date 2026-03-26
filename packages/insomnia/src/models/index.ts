@@ -16,11 +16,9 @@ import * as _requestGroupMeta from './request-group-meta';
 import * as _requestMeta from './request-meta';
 import * as _requestVersion from './request-version';
 import * as _response from './response';
-import * as _stats from './stats';
 import * as _unitTest from './unit-test';
 import * as _unitTestResult from './unit-test-result';
 import * as _unitTestSuite from './unit-test-suite';
-import * as _userSession from './user-session';
 import * as _workspace from './workspace';
 import * as _workspaceMeta from './workspace-meta';
 
