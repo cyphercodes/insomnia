@@ -248,7 +248,7 @@ export const ImportModal: FC<ImportModalProps> = ({
       findRequestInExistingWorkspace(existing.workspace, from.endpoint, from.operationId).then(req => {
         const path = req
           ? `/organization/${organizationId}/project/${defaultProjectId}/workspace/${existing.workspace._id}/debug/request/${req._id}`
-          : `/organization/${organizationId}/project/${defaultProjectId}/workspace/${existing.workspace._id}/${scopeToActivity(existing.workspace.scope)}`;
+          : `/organization/${organizationId}/project/${defaultProjectId}/workspace/${existing.workspace._id}/${models.workspace.scopeToActivity(existing.workspace.scope)}`;
         clearResourceCache();
         navigate(path);
         modalRef.current?.hide();

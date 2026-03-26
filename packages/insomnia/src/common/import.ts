@@ -761,7 +761,7 @@ export async function findExistingImportedSpec(projectId: string): Promise<
     if (!isApiSpecImport(cache.importer)) continue;
     const incoming = getOasTitleAndVersion(cache.content);
     if (!incoming) continue;
-    const workspaces = await models.workspace.findByParentId(projectId);
+    const workspaces = await services.workspace.findByParentId(projectId);
     const designWorkspaces = workspaces.filter(w => w.scope === 'design');
     for (const ws of designWorkspaces) {
       const expectedName = `${incoming.title} ${incoming.version}`;
