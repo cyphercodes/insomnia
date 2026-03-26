@@ -7,8 +7,6 @@ import type { Workspace } from '~/models/workspace';
 const { type } = models.stats;
 const { isGrpcRequest } = models.grpcRequest;
 const { isRequest } = models.request;
-const { isWebSocketRequest } = models.webSocketRequest;
-const { isSocketIORequest } = models.socketIORequest;
 
 export function create(patch: Partial<Stats> = {}) {
   return db.docCreate<Stats>(type, patch);
@@ -72,8 +70,13 @@ export async function incrementCreatedRequestsForDescendents(doc: Workspace | Re
     models.webSocketRequest.type,
     models.socketIORequest.type,
   ]);
-  const requests =
-    docs.filter(doc => isRequest(doc) || isGrpcRequest(doc) || isWebSocketRequest(doc)) || isSocketIORequest(doc);
+  const requests = docs.filter(
+    doc =>
+      isRequest(doc) ||
+      isGrpcRequest(doc) ||
+      models.webSocketRequest.isWebSocketRequest(doc) ||
+      models.socketIORequest.isSocketIORequest(doc),
+  );
   await incrementRequestStats({
     createdRequests: requests.length,
   });
@@ -86,8 +89,13 @@ export async function incrementDeletedRequestsForDescendents(doc: Workspace | Re
     models.webSocketRequest.type,
     models.socketIORequest.type,
   ]);
-  const requests =
-    docs.filter(doc => isRequest(doc) || isGrpcRequest(doc) || isWebSocketRequest(doc)) || isSocketIORequest(doc);
+  const requests = docs.filter(
+    doc =>
+      isRequest(doc) ||
+      isGrpcRequest(doc) ||
+      models.webSocketRequest.isWebSocketRequest(doc) ||
+      models.socketIORequest.isSocketIORequest(doc),
+  );
   await incrementRequestStats({
     deletedRequests: requests.length,
   });

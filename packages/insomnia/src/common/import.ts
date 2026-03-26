@@ -1,7 +1,8 @@
 import orderedJSON from 'json-order';
 import { z, type ZodError } from 'zod/v4';
 
-import { type ApiSpec, type McpRequest, services } from '~/insomnia-data';
+import type { ApiSpec, McpRequest, SocketIORequest, WebSocketRequest } from '~/insomnia-data';
+import { services } from '~/insomnia-data';
 import { insecureReadFile } from '~/main/secure-read-file';
 
 import type { InsomniaImporter } from '../main/importers/convert';
@@ -22,10 +23,8 @@ import { isMockRoute, type MockRoute } from '../models/mock-route';
 import { isGitProject } from '../models/project';
 import { isRequest, type Request } from '../models/request';
 import { isRequestGroup } from '../models/request-group';
-import { isSocketIORequest, type SocketIORequest } from '../models/socket-io-request';
 import { isUnitTest, type UnitTest } from '../models/unit-test';
 import { isUnitTestSuite, type UnitTestSuite } from '../models/unit-test-suite';
-import { isWebSocketRequest, type WebSocketRequest } from '../models/websocket-request';
 import { isWorkspace, type Workspace } from '../models/workspace';
 import { invariant } from '../utils/invariant';
 import { parseApiSpec, type ParsedApiSpec } from './api-specs';
@@ -250,9 +249,9 @@ export async function scanResources(importEntries: ImportEntry[]): Promise<ScanR
 
       const requests = resources.filter(isRequest);
       const requestGroups = resources.filter(isRequestGroup);
-      const websocketRequests = resources.filter(isWebSocketRequest);
+      const websocketRequests = resources.filter(models.webSocketRequest.isWebSocketRequest);
       const grpcRequests = resources.filter(isGrpcRequest);
-      const socketIoRequests = resources.filter(isSocketIORequest);
+      const socketIoRequests = resources.filter(models.socketIORequest.isSocketIORequest);
       const environments = resources.filter(isEnvironment);
       const unitTests = resources.filter(isUnitTest);
       const unitTestSuites = resources.filter(isUnitTestSuite);

@@ -13,8 +13,14 @@ import * as protoDirectoryService from './proto-directory';
 import * as protoFileService from './proto-file';
 import * as runnerTestResultService from './runner-test-result';
 import * as settingsService from './settings';
+import * as socketIOPayloadService from './socket-io-payload';
+import * as socketIORequestService from './socket-io-request';
+import * as socketIOResponseService from './socket-io-response';
 import * as statsService from './stats';
 import * as userSessionService from './user-session';
+import * as webSocketPayloadService from './websocket-payload';
+import * as webSocketRequestService from './websocket-request';
+import * as webSocketResponseService from './websocket-response';
 
 // Services are consumed from renderer via preload -> IPC (`ipcRenderer.invoke`), so this contract
 // must stay async across runtimes even if a main-process implementation could be synchronous.
@@ -37,4 +43,10 @@ export const servicesNodeImpl = {
   settings: settingsService,
   stats: statsService,
   userSession: userSessionService,
+  socketIOPayload: socketIOPayloadService,
+  socketIORequest: socketIORequestService,
+  socketIOResponse: socketIOResponseService,
+  webSocketPayload: webSocketPayloadService,
+  webSocketRequest: webSocketRequestService,
+  webSocketResponse: webSocketResponseService,
 } satisfies Record<string, Record<string, (...args: never[]) => Promise<unknown>>>;

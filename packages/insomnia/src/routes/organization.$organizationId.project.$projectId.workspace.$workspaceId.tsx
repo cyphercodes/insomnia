@@ -3,6 +3,7 @@ import { href, Outlet, redirect, useRouteLoaderData } from 'react-router';
 import type { SortOrder } from '~/common/constants';
 import { database } from '~/common/database';
 import { sortMethodMap } from '~/common/sorting';
+import type { SocketIORequest, WebSocketRequest } from '~/insomnia-data';
 import {
   type ApiSpec,
   type CaCertificate,
@@ -22,8 +23,6 @@ import type { Request } from '~/models/request';
 import { isRequestGroup, type RequestGroup } from '~/models/request-group';
 import type { RequestGroupMeta } from '~/models/request-group-meta';
 import type { RequestMeta } from '~/models/request-meta';
-import type { SocketIORequest } from '~/models/socket-io-request';
-import type { WebSocketRequest } from '~/models/websocket-request';
 import { type Workspace } from '~/models/workspace';
 import type { WorkspaceMeta } from '~/models/workspace-meta';
 import { pushSnapshotOnInitialize } from '~/sync/vcs/initialize-backend-project';

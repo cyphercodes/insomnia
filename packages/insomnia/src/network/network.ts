@@ -4,7 +4,8 @@ import nodePath from 'node:path';
 import clone from 'clone';
 import orderedJSON from 'json-order';
 
-import { type CaCertificate, type ClientCertificate, services, type Settings } from '~/insomnia-data';
+import type { CaCertificate, ClientCertificate, Settings, SocketIORequest, WebSocketRequest } from '~/insomnia-data';
+import { services } from '~/insomnia-data';
 import { getKVPairFromData } from '~/utils/environment-utils';
 
 import type {
@@ -39,8 +40,6 @@ import {
   type RequestParameter,
 } from '../models/request';
 import { isRequestGroup, type RequestGroup } from '../models/request-group';
-import type { SocketIORequest } from '../models/socket-io-request';
-import type { WebSocketRequest } from '../models/websocket-request';
 import { isWorkspace, type Workspace } from '../models/workspace';
 import * as pluginApp from '../plugins/context/app';
 import * as pluginData from '../plugins/context/data';

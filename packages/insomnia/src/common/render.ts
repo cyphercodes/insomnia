@@ -1,7 +1,8 @@
 import clone from 'clone';
 import orderedJSON from 'json-order';
 
-import { type McpRequest, services } from '~/insomnia-data';
+import type { McpRequest, SocketIORequest, WebSocketRequest } from '~/insomnia-data';
+import { services } from '~/insomnia-data';
 
 import * as models from '../models';
 import {
@@ -14,8 +15,6 @@ import type { GrpcRequest, GrpcRequestBody } from '../models/grpc-request';
 import { isProject } from '../models/project';
 import { PATH_PARAMETER_REGEX, type Request } from '../models/request';
 import { isRequestGroup, type RequestGroup } from '../models/request-group';
-import type { SocketIORequest } from '../models/socket-io-request';
-import type { WebSocketRequest } from '../models/websocket-request';
 import { isWorkspace, type Workspace } from '../models/workspace';
 import { getOrInheritAuthentication, getOrInheritHeaders } from '../network/network';
 import * as templating from '../templating';

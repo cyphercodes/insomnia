@@ -13,8 +13,6 @@ import {
 import { useParams } from 'react-router';
 
 import { isGrpcRequest } from '~/models/grpc-request';
-import { isSocketIORequest } from '~/models/socket-io-request';
-import { isWebSocketRequest } from '~/models/websocket-request';
 import { useRequestNewActionFetcher } from '~/routes/organization.$organizationId.project.$projectId.workspace.$workspaceId.debug.request.new';
 import { useInsomniaTab } from '~/ui/hooks/use-insomnia-tab';
 
@@ -189,7 +187,12 @@ export const OrganizationTabList = ({ showActiveStatus = true, currentPage = '' 
       if (patchObj.parentId && !patchObj.metaSortKey && (patchObj.parentId as string).startsWith('wrk_')) {
         const workspace = await models.workspace.getById(patchObj.parentId);
         if (workspace) {
-          if (isRequest(doc) || isWebSocketRequest(doc) || isGrpcRequest(doc) || isSocketIORequest(doc)) {
+          if (
+            isRequest(doc) ||
+            models.webSocketRequest.isWebSocketRequest(doc) ||
+            isGrpcRequest(doc) ||
+            models.socketIORequest.isSocketIORequest(doc)
+          ) {
             updateTabById?.(doc._id, {
               workspaceId: workspace._id,
               workspaceName: workspace.name,
